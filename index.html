@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marek Horník – AI systémy, dashboardy &amp; marketing</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-border: #1f293d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+    /* Hero */
+    .hero {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(145deg, #121826 0%, #0e1422 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+    .hero-photo {
+      width: 112px;
+      height: 112px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid #2a3752;
+      flex-shrink: 0;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 680px;
+      margin-bottom: 18px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-secondary { background: #1a2336; color: var(--text); border: 1px solid #2b3954; }
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    /* Section Headings */
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #60a5fa;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    /* Project cards */
+    .project {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .project h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .project-sub {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #bfdbfe;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .bullets {
+      list-style: none;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px 20px;
+    }
+    .bullets li {
+      font-size: 14px;
+      color: #cbd5e1;
+      padding-left: 16px;
+      position: relative;
+    }
+    .bullets li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+    /* Scrollable visual frame */
+    .preview-shell {
+      border: 1px solid #26334d;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #070a10;
+    }
+    .preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #0f1624;
+      border-bottom: 1px solid #1f293d;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .preview-scroll {
+      max-height: 540px;
+      overflow-y: auto;
+      cursor: zoom-in;
+    }
+    .preview-scroll img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    /* Anonymized repo tree */
+    .tree-box {
+      background: #090d16;
+      border: 1px solid #1f293d;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #cbd5e1;
+    }
+    .tree-dir { color: #60a5fa; font-weight: 700; }
+    .tree-file { color: #e2e8f0; }
+    .tree-note { color: #64748b; }
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.92);
+      z-index: 999;
+      padding: 24px;
+      overflow-y: auto;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: block; }
+    .lightbox img {
+      display: block;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 1px solid #2c3b59;
+    }
+    .lightbox-hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--card-border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer strong { color: var(--text); }
+    @media (max-width: 780px) {
+      .hero { flex-direction: column; align-items: flex-start; padding: 24px; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <img src="assets/photo.png" alt="Marek Horník" class="hero-photo" />
+      <div>
+        <div class="hero-badge">Ověřené Aibility SP™ Score: 68/100 · L2 Builder (Top ~5 %)</div>
+        <h1>Marek Horník</h1>
+        <p>
+          Student 1. ročníku podnikání na NEWTON University. Místo teorie stavím v <strong>Claude Code</strong>,
+          <strong>GitHubu</strong> a <strong>Obsidianu</strong> funkční AI systémy, datové dashboardy a marketingové nástroje.
+          Níže je přehled reálných projektů, které jsem sám rozjel a dotáhl (všechna data v náhledech jsou fiktivní demo data).
+        </p>
+        <div class="cta-row">
+          <a href="Marek_Hornik_CV.pdf" class="btn btn-primary" target="_blank">Stáhnout CV (PDF)</a>
+          <a href="https://sp.aimee.coach/report/38d7dfe415746bd345bb" class="btn btn-secondary" target="_blank">Ověřený Aibility report</a>
+          <a href="mailto:343honik@gmail.com" class="btn btn-secondary">343honik@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-val">2 400+ commitů</div>
+        <div class="stat-label">Živý firemní AI mozek v GitHubu &amp; Obsidianu</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">10+ produktů</div>
+        <div class="stat-label">Otestováno v Meta Ads &amp; Shopify (ČR i USD)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">AI-first 18/20</div>
+        <div class="stat-label">Ověřený profil v Aibility (L2 Builder)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">~20 h / týdně</div>
+        <div class="stat-label">Čt + Pá celé dny, Po–St dle rozvrhu · 35 min na Smíchov</div>
+      </div>
+    </section>
+
+    <div class="section-label">Ukázky reálných nástrojů</div>
+    <h2 class="section-title">Co jsem sám postavil a používám v praxi</h2>
+
+    <!-- PROJECT 1: E-COMMERCE BI DASHBOARD -->
+    <article class="project">
+      <div class="project-header">
+        <div>
+          <h3>1. Živý e-commerce &amp; Meta Ads BI dashboard (vlastní obdoba Triple Whale)</h3>
+          <div class="project-sub">Postaveno v Claude Code · živé napojení na Shopify, Meta Ads API a bankovní účet u Wise</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Claude Code</span>
+        <span class="tag">Shopify API / MCP</span>
+        <span class="tag">Meta Ads API</span>
+        <span class="tag">Wise API</span>
+        <span class="tag">Automatická kontrola dat</span>
+      </div>
+      <ul class="bullets">
+        <li>Počítá reálný čistý zisk po reklamě, poplatcích, vratkách a ceně zboží (waterfall „Kam tečou peníze“).</li>
+        <li>Semafor cesty zákazníka, break-even CPA pro jednotlivá balení a živý výkon jednotlivých reklam (Hook, Hold, CTR, CPA).</li>
+        <li>Hlídá řetěz objednávek, změny cen u dodavatele, zrušené objednávky i měsíční firemní předplatné.</li>
+        <li>Obsahuje 14bodovou automatickou kontrolu dat proti zdrojovým systémům (✓ Data sedí se zdroji).</li>
+      </ul>
+      <div class="preview-shell">
+        <div class="preview-bar">
+          <span>Demo náhled celého dashboardu (scrolluj dolů nebo klikni pro zvětšení)</span>
+          <span>Fiktivní demo data</span>
+        </div>
+        <div class="preview-scroll" onclick="openLightbox('assets/dashboard_ecom.png')">
+          <img src="assets/dashboard_ecom.png" alt="Ukázka živého e-commerce dashboardu" />
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 2: YOUTUBE ANALYTICS & AI VIDEO EDITOR -->
+    <article class="project">
+      <div class="project-header">
+        <div>
+          <h3>2. YouTube Shorts analytika, Hook Finder &amp; vlastní AI střihač videí</h3>
+          <div class="project-sub">Kompletní AI pipeline pro obsah: vyhledání hooku → střih + hudba + kontextová grafika → měření výkonu</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">YouTube Data &amp; Studio</span>
+        <span class="tag">AI střihač + grafika</span>
+        <span class="tag">Hook Finder</span>
+        <span class="tag">Higgsfield AI video</span>
+      </div>
+      <ul class="bullets">
+        <li>Živě hlídá tempo k monetizaci (odběratelé a 10M Shorts zhlédnutí za 90 dní) a vypočítává denní odchylku.</li>
+        <li>Porovnává každé video proti mediánu kanálu, sleduje míru udržení publika (retention) a zdroje zhlédnutí.</li>
+        <li>Propojeno s vlastním AI střihačem (najde video, sestříhá, přidá hudbu a vygeneruje grafiku přímo do kontextu videa) a Hook Finderem.</li>
+        <li>V marketingu totéž workflow v Higgsfieldu + skórování reklam plně nahradilo externí UGC tvůrce.</li>
+      </ul>
+      <div class="preview-shell">
+        <div class="preview-bar">
+          <span>Demo náhled YouTube analytického dashboardu (scrolluj dolů nebo klikni pro zvětšení)</span>
+          <span>Fiktivní demo data</span>
+        </div>
+        <div class="preview-scroll" onclick="openLightbox('assets/dashboard_yt.png')">
+          <img src="assets/dashboard_yt.png" alt="Ukázka YouTube analytického dashboardu" />
+        </div>
+      </div>
+    </article>
+
+    <!-- TWO COLUMN: FITNESS APP + SECOND BRAIN ARCHITECTURE -->
+    <div class="two-col">
+      <!-- PROJECT 3: FITNESS APP -->
+      <article class="project" style="margin-bottom:0;">
+        <h3>3. Vlastní fitness aplikace (hybridní tréninky &amp; kalorie)</h3>
+        <div class="project-sub" style="margin-bottom:12px;">Aplikace na míru pro můj trénink (gym + běh, cíl Ironman)</div>
+        <div class="tags">
+          <span class="tag">Claude Code</span>
+          <span class="tag">AI logování jídla</span>
+          <span class="tag">Notion API</span>
+        </div>
+        <ul class="bullets" style="grid-template-columns:1fr; margin-bottom:16px;">
+          <li>Automaticky počítá progresi v silovém tréninku podle minulého výkonu (např. váha × opakování).</li>
+          <li>Hlídá denní kalorie a bílkoviny — jídlo jde zadat vyfocením, popisem, z galerie nebo jedním klikem.</li>
+        </ul>
+        <div class="preview-shell">
+          <div class="preview-bar">
+            <span>Ukázka tréninku a kalorií (klikni pro zvětšení)</span>
+          </div>
+          <div class="preview-scroll" style="max-height:440px;" onclick="openLightbox('assets/fitness_app.png')">
+            <img src="assets/fitness_app.png" alt="Ukázka vlastní fitness aplikace" />
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 4: SECOND BRAIN & SKILLS -->
+      <article class="project" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3>4. Centrální „druhý mozek“ &amp; knihovna vlastních skillů</h3>
+          <div class="project-sub" style="margin-bottom:12px;">GitHub jako jediný zdroj pravdy + Obsidian jako rozhraní pro lidi i AI agenty</div>
+          <div class="tags">
+            <span class="tag">GitHub (2 400+ commitů)</span>
+            <span class="tag">Obsidian Markdown</span>
+            <span class="tag">Firecrawl</span>
+            <span class="tag">Wispr Flow</span>
+            <span class="tag">Trendtrack</span>
+          </div>
+          <div class="tree-box" style="margin-bottom:16px;">
+            <div><span class="tree-dir">.claude/</span> <span class="tree-note">— knihovna vlastních skillů a pravidel</span></div>
+            <div><span class="tree-dir">.obsidian/</span> <span class="tree-note">— propojení repa jako živý Obsidian vault</span></div>
+            <div><span class="tree-dir">ads/</span> <span class="tree-note">— denní rozbory Meta Ads a metriky</span></div>
+            <div><span class="tree-dir">agents/</span> <span class="tree-note">— AI agent zákaznické podpory (Shopify) &amp; auditoři</span></div>
+            <div><span class="tree-dir">creatives/</span> <span class="tree-note">— AI video reklamy, skórování a scénáře</span></div>
+            <div><span class="tree-dir">playbooks/</span> <span class="tree-note">— znalostní báze z marketingových &amp; copy knih</span></div>
+            <div><span class="tree-dir">research/</span> <span class="tree-note">— analýza konkurence (Firecrawl, Trendtrack)</span></div>
+            <div><span class="tree-dir">tools/</span> <span class="tree-note">— interní skripty, MCP konektory a dashboardy</span></div>
+            <div><span class="tree-file">CLAUDE.md</span> &amp; <span class="tree-file">learnings.md</span> <span class="tree-note">— dlouhodobá učící se paměť</span></div>
+          </div>
+          <p style="font-size:14px; color:#cbd5e1;">
+            Na každou opakovanou činnost stavím vlastní skilly a doplňuji je o ověřené principy z marketingové
+            a copywriterské literatury. Systém si ukládá výsledky a s každým dalším úkolem se zlepšuje.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <strong>Marek Horník</strong> · Karlštejn / Praha (35 min vlakem na Smíchov) · +420 773 005 349 ·
+      <a href="mailto:343honik@gmail.com" style="color:#60a5fa; text-decoration:none;">343honik@gmail.com</a>
+    </footer>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-hint">Klikni kamkoliv pro zavření zvětšeného náhledu</div>
+    <img id="lightbox-img" src="" alt="Zvětšená ukázka" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
