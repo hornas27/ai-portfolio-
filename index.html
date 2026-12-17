@@ -386,25 +386,27 @@
     <!-- TWO COLUMN: FITNESS APP + SECOND BRAIN ARCHITECTURE -->
     <div class="two-col">
       <!-- PROJECT 3: FITNESS APP -->
-      <article class="project" style="margin-bottom:0;">
-        <h3>3. Vlastní fitness aplikace (hybridní tréninky &amp; kalorie)</h3>
-        <div class="project-sub" style="margin-bottom:12px;">Aplikace na míru pro můj trénink (gym + běh, cíl Ironman)</div>
-        <div class="tags">
-          <span class="tag">Claude Code</span>
-          <span class="tag">AI logování jídla</span>
-          <span class="tag">Notion API</span>
-        </div>
-        <ul class="bullets" style="grid-template-columns:1fr; margin-bottom:16px;">
-          <li>Automaticky počítá progresi v silovém tréninku podle minulého výkonu (např. váha × opakování).</li>
-          <li>Hlídá denní kalorie a bílkoviny — jídlo jde zadat vyfocením, popisem, z galerie nebo jedním klikem.</li>
-        </ul>
-        <div class="preview-shell">
-          <div class="preview-bar">
-            <span>Ukázka tréninku a kalorií (klikni pro zvětšení)</span>
+      <article class="project" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3>3. Vlastní fitness aplikace (hybridní tréninky &amp; kalorie)</h3>
+          <div class="project-sub" style="margin-bottom:12px;">Aplikace na míru pro můj trénink (gym + běh, cíl Ironman)</div>
+          <div class="tags">
+            <span class="tag">Claude Code</span>
+            <span class="tag">AI logování jídla</span>
+            <span class="tag">Notion API</span>
           </div>
-          <div class="preview-scroll" style="max-height:440px;" onclick="openLightbox('assets/fitness_app.png')">
-            <img src="assets/fitness_app.png" alt="Ukázka vlastní fitness aplikace" />
+          <div class="tree-box" style="margin-bottom:16px;">
+            <div><span class="tree-dir">Readiness &amp; plán/</span> <span class="tree-note">— gym + běh (půlmaraton), spánek, váha &amp; energie</span></div>
+            <div><span class="tree-dir">Silová progrese/</span> <span class="tree-note">— automatický výpočet cílových vah × opakování</span></div>
+            <div><span class="tree-dir">AI logování jídla/</span> <span class="tree-note">— kalorie &amp; bílkoviny (foto, popis, galerie, 1-klik)</span></div>
+            <div><span class="tree-dir">Váhová mise/</span> <span class="tree-note">— sledování trendu a týdenního tempa v kg</span></div>
+            <div><span class="tree-dir">Skóre disciplíny/</span> <span class="tree-note">— denní přehled plnění cílů (0–100)</span></div>
+            <div><span class="tree-file">Notion API</span> <span class="tree-note">— ukládání tréninků a dlouhodobé historie</span></div>
           </div>
+          <p style="font-size:14px; color:#cbd5e1;">
+            Postaveno čistě pro vlastní potřebu místo placených aplikací — všechno od výpočtu progrese v posilovně
+            po rychlé AI zadávání jídla na jednom místě.
+          </p>
         </div>
       </article>
 
