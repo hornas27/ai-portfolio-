@@ -292,7 +292,7 @@
         <div class="cta-row">
           <a href="Marek_Hornik_CV.pdf" class="btn btn-primary" target="_blank">Stáhnout CV (PDF)</a>
           <a href="https://sp.aimee.coach/report/38d7dfe415746bd345bb" class="btn btn-secondary" target="_blank">Ověřený Aibility report</a>
-          <a href="mailto:343honik@gmail.com" class="btn btn-secondary">343honik@gmail.com</a>
+          <button type="button" class="btn btn-secondary" onclick="copyEmail(this, '343honik@gmail.com · Kopírovat')" title="Kliknutím zkopíruješ e-mail" style="cursor:pointer; font-family:inherit;">343honik@gmail.com · Kopírovat</button>
         </div>
       </div>
     </section>
@@ -447,7 +447,7 @@
     <!-- FOOTER -->
     <footer class="footer">
       <strong>Marek Horník</strong> · Karlštejn / Praha (35 min vlakem na Smíchov) · +420 773 005 349 ·
-      <a href="mailto:343honik@gmail.com" style="color:#60a5fa; text-decoration:none;">343honik@gmail.com</a>
+      <button type="button" onclick="copyEmail(this, '343honik@gmail.com (kopírovat)')" title="Kliknutím zkopíruješ e-mail" style="background:none; border:none; padding:0; color:#60a5fa; cursor:pointer; font:inherit;">343honik@gmail.com (kopírovat)</button>
     </footer>
   </div>
 
@@ -468,6 +468,31 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeLightbox();
     });
+    function copyEmail(el, originalText) {
+      var email = "343honik@gmail.com";
+      function showCopied() {
+        el.textContent = "✓ Zkopírováno: " + email;
+        setTimeout(function () {
+          el.textContent = originalText;
+        }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = email;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showCopied();
+      }
+    }
   </script>
 </body>
 </html>
