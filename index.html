@@ -388,24 +388,27 @@
       <!-- PROJECT 3: FITNESS APP -->
       <article class="project" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
         <div>
-          <h3>3. Vlastní fitness aplikace (hybridní tréninky &amp; kalorie)</h3>
-          <div class="project-sub" style="margin-bottom:12px;">Aplikace na míru pro můj trénink (gym + běh, cíl Ironman)</div>
+          <h3>3. Vlastní AI fitness &amp; disciplína aplikace (PWA)</h3>
+          <div class="project-sub" style="margin-bottom:12px;">Osobní mobilní appka pro trénink, výživu, návyky a každodenní progres</div>
           <div class="tags">
-            <span class="tag">Claude Code</span>
-            <span class="tag">AI logování jídla</span>
-            <span class="tag">Notion API</span>
+            <span class="tag">PWA (Vanilla JS)</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Google Gemini AI</span>
+            <span class="tag">Google Calendar</span>
+            <span class="tag">GitHub Pages</span>
           </div>
           <div class="tree-box" style="margin-bottom:16px;">
-            <div><span class="tree-dir">Readiness &amp; plán/</span> <span class="tree-note">— gym + běh (půlmaraton), spánek, váha &amp; energie</span></div>
-            <div><span class="tree-dir">Silová progrese/</span> <span class="tree-note">— automatický výpočet cílových vah × opakování</span></div>
-            <div><span class="tree-dir">AI logování jídla/</span> <span class="tree-note">— kalorie &amp; bílkoviny (foto, popis, galerie, 1-klik)</span></div>
-            <div><span class="tree-dir">Váhová mise/</span> <span class="tree-note">— sledování trendu a týdenního tempa v kg</span></div>
-            <div><span class="tree-dir">Skóre disciplíny/</span> <span class="tree-note">— denní přehled plnění cílů (0–100)</span></div>
-            <div><span class="tree-file">Notion API</span> <span class="tree-note">— ukládání tréninků a dlouhodobé historie</span></div>
+            <div><span class="tree-dir">Denní zápis &amp; skóre/</span> <span class="tree-note">— váha, spánek, energie, trénink, návyky a denní skóre (0–100) se sériemi</span></div>
+            <div><span class="tree-dir">AI výživa (Gemini)/</span> <span class="tree-note">— odhad kalorií a maker z fotky či popisu + úprava cílů podle trendu váhy</span></div>
+            <div><span class="tree-dir">Posilovna &amp; progrese/</span> <span class="tree-note">— automatický návrh váhy/opakování, detekce stagnace a osobní rekordy</span></div>
+            <div><span class="tree-dir">AI trenér (běh + gym)/</span> <span class="tree-note">— výpočet formy (VDOT), čtení běhu ze screenshotu hodinek, plán (80/20, +10 %/týden)</span></div>
+            <div><span class="tree-dir">Paměť &amp; bezpečnost/</span> <span class="tree-note">— trenér zná historii dat i omezení, při rizikových příznacích zastaví trénink</span></div>
+            <div><span class="tree-dir">Kouč, mise &amp; revize/</span> <span class="tree-note">— připravenost 0–100, 4-levelové cíle, měsíční srovnání a nedělní týdenní kontrola</span></div>
+            <div><span class="tree-file">Kalendář, PDF &amp; sync</span> <span class="tree-note">— úkoly s Google Kalendářem, poznámky, offline režim, zálohy a export do PDF</span></div>
           </div>
           <p style="font-size:14px; color:#cbd5e1;">
-            Postaveno čistě pro vlastní potřebu místo placených aplikací — všechno od výpočtu progrese v posilovně
-            po rychlé AI zadávání jídla na jednom místě.
+            Postaveno od nuly v čistém JavaScriptu nad Firebase (databáze, přihlášení, cloud sync mezi zařízeními
+            a Firebase AI / Gemini) s hostingem na GitHub Pages — běží v mobilu i offline, bez placených předplatných.
           </p>
         </div>
       </article>
