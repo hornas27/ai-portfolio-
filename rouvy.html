@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marek Horník · ROUVY – AI Video, YouTube Shorts &amp; Meta Ads</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-border: #1f293d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+    .hero {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(145deg, #121826 0%, #0e1422 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+    .hero-photo {
+      width: 112px;
+      height: 112px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid #2a3752;
+      flex-shrink: 0;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #93c5fd;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 680px;
+      margin-bottom: 18px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-secondary { background: #1a2336; color: var(--text); border: 1px solid #2b3954; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #60a5fa;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .project {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .project h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .project-sub {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #bfdbfe;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .bullets {
+      list-style: none;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px 20px;
+    }
+    .bullets li {
+      font-size: 14px;
+      color: #cbd5e1;
+      padding-left: 16px;
+      position: relative;
+    }
+    .bullets li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+    .preview-shell {
+      border: 1px solid #26334d;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #070a10;
+    }
+    .preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #0f1624;
+      border-bottom: 1px solid #1f293d;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .preview-scroll {
+      max-height: 540px;
+      overflow-y: auto;
+      cursor: zoom-in;
+    }
+    .preview-scroll img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .tree-box {
+      background: #090d16;
+      border: 1px solid #1f293d;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #cbd5e1;
+    }
+    .tree-dir { color: #60a5fa; font-weight: 700; }
+    .tree-file { color: #e2e8f0; }
+    .tree-note { color: #64748b; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.92);
+      z-index: 999;
+      padding: 24px;
+      overflow-y: auto;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: block; }
+    .lightbox img {
+      display: block;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 1px solid #2c3b59;
+    }
+    .lightbox-hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .footer {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--card-border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer strong { color: var(--text); }
+    @media (max-width: 780px) {
+      .hero { flex-direction: column; align-items: flex-start; padding: 24px; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <img src="assets/photo.png" alt="Marek Horník" class="hero-photo" />
+      <div>
+        <div class="hero-kicker">ROUVY · AI Video, YouTube Shorts &amp; Meta Ads</div>
+        <h1>Marek Horník</h1>
+        <p>
+          Student 1. ročníku podnikání na NEWTON University a vytrvalostní sportovec (běh + gym 4× týdně, cíl IRONMAN).
+          Stavím v <strong>Claude Code</strong> vlastní AI nástroje pro krátká videa, analytiku YouTube Shorts,
+          AI video reklamy v <strong>Higgsfieldu</strong> a výkonnostní kampaně v <strong>Meta Ads (USD)</strong>.
+        </p>
+        <div class="cta-row">
+          <a href="Marek_Hornik_CV_ROUVY.pdf" class="btn btn-primary" target="_blank">Stáhnout CV (PDF)</a>
+          <a href="https://sp.aimee.coach/report/38d7dfe415746bd345bb" class="btn btn-secondary" target="_blank">Ověřený AI profil (68/100 · L2)</a>
+          <button type="button" class="btn btn-secondary" onclick="copyEmail(this, '343honik@gmail.com · Kopírovat')" title="Kliknutím zkopíruješ e-mail" style="cursor:pointer; font-family:inherit;">343honik@gmail.com · Kopírovat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-val">AI Video &amp; Shorts</div>
+        <div class="stat-label">Vlastní AI střihač, Hook Finder &amp; Higgsfield</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">Cíl IRONMAN</div>
+        <div class="stat-label">Vytrvalostní sport 4× týdně + vlastní fitness PWA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">Meta Ads (USD)</div>
+        <div class="stat-label">10+ produktů řízených podle break-even CPA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">~20 h / týdně</div>
+        <div class="stat-label">Čt + Pá v Karlíně, Po–St dle rozvrhu · B2 angličtina</div>
+      </div>
+    </section>
+
+    <div class="section-label">Ukázky reálných nástrojů</div>
+    <h2 class="section-title">Co stavím pro video obsah, sportovní data a výkonnostní kampaně</h2>
+
+    <!-- PROJECT 1: YOUTUBE ANALYTICS & AI VIDEO EDITOR -->
+    <article class="project">
+      <div class="project-header">
+        <div>
+          <h3>1. YouTube Shorts analytika, Hook Finder &amp; vlastní AI střihač videí</h3>
+          <div class="project-sub">Kompletní AI pipeline pro krátká videa: vyhledání hooku → střih + hudba + kontextová grafika → měření výkonu</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">YouTube Shorts &amp; Studio</span>
+        <span class="tag">AI střihač + grafika</span>
+        <span class="tag">Hook Finder</span>
+        <span class="tag">Higgsfield AI video</span>
+        <span class="tag">Retention analytika</span>
+      </div>
+      <ul class="bullets">
+        <li>Živě hlídá tempo k monetizaci (odběratelé a 10M Shorts zhlédnutí za 90 dní) a vypočítává denní odchylku.</li>
+        <li>Porovnává každé video proti mediánu kanálu, sleduje míru udržení publika (retention) a zdroje zhlédnutí.</li>
+        <li>Propojeno s vlastním AI střihačem (najde video, sestříhá, přidá hudbu a vygeneruje grafiku přímo do kontextu) a Hook Finderem.</li>
+        <li>V marketingu totéž workflow v Higgsfieldu + skórování reklam plně nahradilo externí UGC tvůrce.</li>
+      </ul>
+      <div class="preview-shell">
+        <div class="preview-bar">
+          <span>Demo náhled YouTube analytického dashboardu (scrolluj dolů nebo klikni pro zvětšení)</span>
+          <span>Fiktivní demo data</span>
+        </div>
+        <div class="preview-scroll" onclick="openLightbox('assets/dashboard_yt.png?v=2')">
+          <img src="assets/dashboard_yt.png?v=2" alt="Ukázka YouTube analytického dashboardu" />
+        </div>
+      </div>
+    </article>
+
+    <!-- TWO COLUMN: FITNESS PWA + SECOND BRAIN -->
+    <div class="two-col">
+      <!-- PROJECT 2: FITNESS APP -->
+      <article class="project" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3>2. Vlastní AI fitness &amp; disciplína aplikace (PWA)</h3>
+          <div class="project-sub" style="margin-bottom:12px;">Osobní mobilní appka pro vytrvalostní trénink (běh + gym), výživu a každodenní progres</div>
+          <div class="tags">
+            <span class="tag">Daniels VDOT</span>
+            <span class="tag">PWA (Vanilla JS)</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Google Gemini AI</span>
+            <span class="tag">Google Calendar</span>
+          </div>
+          <div class="tree-box" style="margin-bottom:16px;">
+            <div><span class="tree-dir">AI trenér (běh + gym)/</span> <span class="tree-note">— výpočet formy (VDOT), čtení běhu ze screenshotu hodinek, plán (80/20, +10 %/týden)</span></div>
+            <div><span class="tree-dir">Paměť &amp; bezpečnost/</span> <span class="tree-note">— trenér zná historii dat i omezení, při rizikových příznacích zastaví trénink</span></div>
+            <div><span class="tree-dir">Denní zápis &amp; skóre/</span> <span class="tree-note">— váha, spánek, energie, trénink a denní skóre (0–100) se sériemi</span></div>
+            <div><span class="tree-dir">AI výživa (Gemini)/</span> <span class="tree-note">— odhad kalorií a maker z fotky či popisu + úprava cílů</span></div>
+            <div><span class="tree-dir">Posilovna &amp; progrese/</span> <span class="tree-note">— automatický návrh váhy/opakování, detekce stagnace</span></div>
+            <div><span class="tree-file">Kouč, mise &amp; sync</span> <span class="tree-note">— připravenost 0–100, 4-levelové cíle, offline režim, PDF export</span></div>
+          </div>
+          <p style="font-size:14px; color:#cbd5e1;">
+            Vytrvalostní sport mám i v hlavě a v datech — postaveno od nuly nad Firebase a Google Gemini
+            pro vlastní přípravu na půlmaraton a IRONMAN.
+          </p>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: SECOND BRAIN & SKILLS -->
+      <article class="project" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3>3. Centrální „druhý mozek“ &amp; knihovna vlastních AI skillů</h3>
+          <div class="project-sub" style="margin-bottom:12px;">GitHub + Obsidian jako systém pro zrychlení kreativní produkce a analýz</div>
+          <div class="tags">
+            <span class="tag">GitHub (2 400+ commitů)</span>
+            <span class="tag">Vlastní .claude skilly</span>
+            <span class="tag">Firecrawl</span>
+            <span class="tag">Trendtrack</span>
+            <span class="tag">Wispr Flow</span>
+          </div>
+          <div class="tree-box" style="margin-bottom:16px;">
+            <div><span class="tree-dir">.claude/</span> <span class="tree-note">— knihovna vlastních skillů a pravidel</span></div>
+            <div><span class="tree-dir">creatives/</span> <span class="tree-note">— AI video reklamy, skórování a scénáře</span></div>
+            <div><span class="tree-dir">ads/</span> <span class="tree-note">— denní rozbory Meta Ads a metriky</span></div>
+            <div><span class="tree-dir">playbooks/</span> <span class="tree-note">— znalostní báze z marketingových &amp; copy knih</span></div>
+            <div><span class="tree-dir">research/</span> <span class="tree-note">— analýza konkurence (Firecrawl, Trendtrack)</span></div>
+            <div><span class="tree-dir">tools/</span> <span class="tree-note">— interní skripty, MCP konektory a dashboardy</span></div>
+            <div><span class="tree-file">CLAUDE.md</span> &amp; <span class="tree-file">learnings.md</span> <span class="tree-note">— dlouhodobá učící se paměť</span></div>
+          </div>
+          <p style="font-size:14px; color:#cbd5e1;">
+            Na každou opakovanou činnost stavím vlastní skilly — přesně tak, aby AI zrychlila
+            produkci obsahu při zachování kvality.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <!-- PROJECT 4: META ADS & ECOM BI DASHBOARD -->
+    <article class="project">
+      <div class="project-header">
+        <div>
+          <h3>4. Živý Meta Ads (USD) &amp; e-commerce BI dashboard</h3>
+          <div class="project-sub">Postaveno v Claude Code · živé napojení na Meta Ads API, Shopify a účet u Wise</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Claude Code</span>
+        <span class="tag">Meta Ads API</span>
+        <span class="tag">Break-even CPA &amp; ROAS</span>
+        <span class="tag">14bodová kontrola dat</span>
+      </div>
+      <ul class="bullets">
+        <li>Počítá reálný čistý zisk po reklamě, poplatcích, vratkách a ceně zboží (waterfall „Kam tečou peníze“).</li>
+        <li>Semafor cesty zákazníka, break-even CPA a živý výkon jednotlivých reklam (Hook, Hold, CTR, CPA).</li>
+        <li>Hlídá řetěz objednávek, změny cen u dodavatele, zrušené objednávky i měsíční předplatné nástrojů.</li>
+        <li>Obsahuje 14bodovou automatickou kontrolu dat proti zdrojovým systémům (✓ Data sedí se zdroji).</li>
+      </ul>
+      <div class="preview-shell">
+        <div class="preview-bar">
+          <span>Demo náhled BI dashboardu (scrolluj dolů nebo klikni pro zvětšení)</span>
+          <span>Fiktivní demo data</span>
+        </div>
+        <div class="preview-scroll" onclick="openLightbox('assets/dashboard_ecom.png?v=2')">
+          <img src="assets/dashboard_ecom.png?v=2" alt="Ukázka živého BI dashboardu" />
+        </div>
+      </div>
+    </article>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <strong>Marek Horník</strong> · Karlštejn / Praha Karlín (~45 min) · +420 773 005 349 ·
+      <button type="button" onclick="copyEmail(this, '343honik@gmail.com (kopírovat)')" title="Kliknutím zkopíruješ e-mail" style="background:none; border:none; padding:0; color:#60a5fa; cursor:pointer; font:inherit;">343honik@gmail.com (kopírovat)</button>
+    </footer>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-hint">Klikni kamkoliv pro zavření zvětšeného náhledu</div>
+    <img id="lightbox-img" src="" alt="Zvětšená ukázka" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+    function copyEmail(el, originalText) {
+      var email = "343honik@gmail.com";
+      function showCopied() {
+        el.textContent = "✓ Zkopírováno: " + email;
+        setTimeout(function () {
+          el.textContent = originalText;
+        }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = email;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showCopied();
+      }
+    }
+  </script>
+</body>
+</html>
